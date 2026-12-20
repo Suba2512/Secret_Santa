@@ -1,0 +1,268 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Secret Santa, Sorted - Serverless backend using Amazon API Gateway,
+  AWS Lambda (Python 3.12), Amazon DynamoDB, and Amazon Cognito.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: prod
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+  AllowedOrigins:
+    Type: String
+    Default: '*'
+    Description: Comma-separated allowed CORS origins for the frontend.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Architectures:
+      - arm64
+    Tracing: Active
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref KingdomTable
+        ENVIRONMENT: !Ref Environment
+        ALLOWED_ORIGINS: !Ref AllowedOrigins
+
+Resources:
+  KingdomUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub secret-santa-sorted-${Environment}-users
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - Name: name
+          AttributeDataType: String
+          Mutable: true
+          Required: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+
+  KingdomUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub secret-santa-sorted-${Environment}-web
+      UserPoolId: !Ref KingdomUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_PASSWORD_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
+
+  KingdomTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub secret-santa-sorted-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  KingdomApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: !Ref Environment
+      CorsConfiguration:
+        AllowOrigins: !Split [',', !Ref AllowedOrigins]
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+          - X-Request-Id
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        Authorizers:
+          CognitoAuthorizer:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${KingdomUserPool}
+              audience:
+                - !Ref KingdomUserPoolClient
+
+  KingdomApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub secret-santa-sorted-${Environment}-api
+      CodeUri: backend/src/
+      Handler: app.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref KingdomTable
+      Events:
+        ListExchanges:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges
+            Method: GET
+        CreateExchange:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges
+            Method: POST
+        GetExchange:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}
+            Method: GET
+        UpdateExchange:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}
+            Method: PATCH
+        JoinExchange:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/join
+            Method: POST
+        JoinByCode:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/join-by-code
+            Method: POST
+        GetParticipants:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/participants
+            Method: GET
+        RemoveParticipant:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/participants/{participantId}
+            Method: DELETE
+        UpdateExclusions:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/exclusions
+            Method: PUT
+        DrawMatches:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/draw
+            Method: POST
+        MyAssignment:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/my-assignment
+            Method: GET
+        GetWishlist:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/wishlist
+            Method: GET
+        SaveWishlist:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /exchanges/{exchangeId}/wishlist
+            Method: POST
+        ListMessages:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /messages
+            Method: GET
+        SendMessage:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /messages
+            Method: POST
+        ListDedications:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /dedications
+            Method: GET
+        CreateDedication:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /dedications
+            Method: POST
+        UpdateGiftStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KingdomApi
+            Path: /gifts/{giftId}/status
+            Method: PATCH
+
+Outputs:
+  ApiUrl:
+    Description: Deployed HTTP API base URL
+    Value: !Sub https://${KingdomApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}
+  UserPoolId:
+    Description: Amazon Cognito User Pool ID
+    Value: !Ref KingdomUserPool
+  UserPoolClientId:
+    Description: Amazon Cognito User Pool App Client ID
+    Value: !Ref KingdomUserPoolClient
+  DynamoTableName:
+    Description: DynamoDB single-table name
+    Value: !Ref KingdomTable

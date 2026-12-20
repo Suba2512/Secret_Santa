@@ -1,0 +1,2 @@
+# boto3 is bundled in the AWS Lambda Python 3.12 runtime.
+# Keep requirements minimal for fast cold starts and clean SAM builds.
