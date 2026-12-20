@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LogOut, Volume2, VolumeX, WifiOff } from 'lucide-react';
+import { Compass, LogOut, Volume2, VolumeX, WifiOff, X } from 'lucide-react';
 import type { AuthUser, DestinationId, Exchange } from './types';
 import { restoreSession, signOutAccount } from './lib/auth';
 import { listExchanges } from './lib/api';
@@ -32,6 +32,7 @@ export function App() {
   );
   const [reconnectedFlash, setReconnectedFlash] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
+  const [compassOpen, setCompassOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [celebration, setCelebration] = useState<CelebrationPayload | null>(null);
 
@@ -125,6 +126,13 @@ export function App() {
 
   const activeExchange = exchanges.find((e) => e.id === activeExchangeId) ?? null;
 
+  const daysUntilExchange = activeExchange
+    ? Math.ceil(
+        (new Date(`${activeExchange.exchangeDate}T00:00:00`).getTime() - Date.now()) /
+          (1000 * 60 * 60 * 24),
+      )
+    : null;
+
   const handleSignOut = async () => {
     await signOutAccount();
     setUser(null);
@@ -137,14 +145,20 @@ export function App() {
         <KingdomScene
           activeDestination={destination}
           interactive={Boolean(user)}
-          onSelectDestination={(id) => setDestination(id)}
+          daysUntilExchange={daysUntilExchange}
+          onSelectDestination={(id) => {
+            setDestination(id);
+            setCompassOpen(false);
+          }}
         />
 
-        {/* Delicate atmospheric scrim for crisp legibility */}
+        {/* Delicate atmospheric scrim, storybook paper grain & gilded corner frame */}
         <div
           className={destination === 'overview' ? 'scene-scrim light' : 'scene-scrim deep'}
           aria-hidden="true"
         />
+        <div className="paper-grain" aria-hidden="true" />
+        <div className="storybook-frame" aria-hidden="true" />
 
         {/* Connection status banner */}
         {!online && (
@@ -260,20 +274,47 @@ export function App() {
           )}
         </main>
 
-        {/* Open bottom compass navigation (no boxes, no cards) */}
+        {/* Gilded brass pocket-compass navigation */}
         {user && !booting && (
-          <nav className="kingdom-nav" aria-label="Kingdom destinations">
-            {DESTINATIONS.map((dest) => (
-              <button
-                key={dest.id}
-                type="button"
-                className={destination === dest.id ? 'nav-link active' : 'nav-link'}
-                onClick={() => setDestination(dest.id)}
-              >
-                {dest.label}
-              </button>
-            ))}
-          </nav>
+          <div className="compass-dock" aria-label="Kingdom compass navigation">
+            {compassOpen && (
+              <nav className="compass-fan" aria-label="Kingdom destinations">
+                {DESTINATIONS.map((dest, idx) => (
+                  <button
+                    key={dest.id}
+                    type="button"
+                    className={destination === dest.id ? 'compass-item active' : 'compass-item'}
+                    style={{ animationDelay: `${idx * 38}ms` }}
+                    onClick={() => {
+                      setDestination(dest.id);
+                      setCompassOpen(false);
+                    }}
+                  >
+                    <span className="lantern-dot" aria-hidden="true" />
+                    <span>{dest.label}</span>
+                  </button>
+                ))}
+              </nav>
+            )}
+
+            <button
+              type="button"
+              className={compassOpen ? 'compass-toggle open' : 'compass-toggle'}
+              onClick={() => setCompassOpen((o) => !o)}
+              aria-expanded={compassOpen}
+              aria-label={compassOpen ? 'Close kingdom compass' : 'Open kingdom compass'}
+              title="Kingdom Compass"
+            >
+              {compassOpen ? <X size={20} strokeWidth={1.5} /> : <Compass size={22} strokeWidth={1.4} />}
+              <span className="compass-label">
+                {compassOpen
+                  ? 'Close'
+                  : destination === 'overview'
+                    ? 'Compass'
+                    : DESTINATIONS.find((d) => d.id === destination)?.label ?? 'Compass'}
+              </span>
+            </button>
+          </div>
         )}
 
         <ToastLayer toasts={toasts} onDismiss={dismissToast} />

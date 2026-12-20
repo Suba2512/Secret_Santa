@@ -6,6 +6,7 @@ interface KingdomSceneProps {
   activeDestination: DestinationId;
   onSelectDestination?: (id: DestinationId) => void;
   interactive?: boolean;
+  daysUntilExchange?: number | null;
 }
 
 interface CameraTarget {
@@ -43,11 +44,13 @@ export function KingdomScene({
   activeDestination,
   onSelectDestination,
   interactive = true,
+  daysUntilExchange = null,
 }: KingdomSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const targetDestRef = useRef<DestinationId>(activeDestination);
   const onSelectRef = useRef(onSelectDestination);
   const interactiveRef = useRef(interactive);
+  const daysRef = useRef<number | null>(daysUntilExchange);
   const transitionPulseRef = useRef(0);
   const [webglFallback, setWebglFallback] = useState(false);
 
@@ -57,6 +60,7 @@ export function KingdomScene({
   }
   onSelectRef.current = onSelectDestination;
   interactiveRef.current = interactive;
+  daysRef.current = daysUntilExchange;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -630,6 +634,28 @@ export function KingdomScene({
     });
     scene.add(new THREE.Points(snowGeo, snowPointsMat));
 
+    // Rising golden stardust motes above the Citadel (intensify as exchange day nears)
+    const dustCount = 90;
+    const dustPositions = new Float32Array(dustCount * 3);
+    const dustSpeeds = new Float32Array(dustCount);
+    for (let i = 0; i < dustCount; i++) {
+      dustPositions[i * 3] = (Math.random() - 0.5) * 14;
+      dustPositions[i * 3 + 1] = 1 + Math.random() * 14;
+      dustPositions[i * 3 + 2] = -5.5 + (Math.random() - 0.5) * 10;
+      dustSpeeds[i] = 0.25 + Math.random() * 0.4;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustMat = new THREE.PointsMaterial({
+      color: '#f5d999',
+      size: 0.2,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    scene.add(new THREE.Points(dustGeo, dustMat));
+
     const pointer = new THREE.Vector2(0, 0);
     const raycaster = new THREE.Raycaster();
     const mouseNdc = new THREE.Vector2(-10, -10);
@@ -700,12 +726,29 @@ export function KingdomScene({
         horseLegs[3].rotation.x = stride;
         tail.rotation.x = -0.65 + Math.sin(t * 4.0) * 0.14;
 
-        // Vault rings, aurora & stars
+        // Vault rings, aurora & stars — gently brighten as exchange day approaches!
+        const days = daysRef.current;
+        const warmthFactor =
+          days === null ? 0 : days <= 0 ? 1.0 : Math.max(0, 1 - days / 14);
+
+        const dArr = dustGeo.attributes.position.array as Float32Array;
+        for (let i = 0; i < dustCount; i++) {
+          const idx = i * 3;
+          dArr[idx + 1] += dustSpeeds[i] * dt * (1 + warmthFactor * 0.6);
+          if (dArr[idx + 1] > 15) {
+            dArr[idx + 1] = 1 + Math.random() * 2;
+            dArr[idx] = (Math.random() - 0.5) * 14;
+          }
+        }
+        dustGeo.attributes.position.needsUpdate = true;
+        dustMat.opacity = 0.2 + warmthFactor * 0.55;
+
         vaultRings[0].rotation.y = t * 0.36;
         vaultRings[1].rotation.z = -t * 0.28;
         aurora1.position.x = 5 + Math.sin(t * 0.12) * 2.2;
         aurora2.position.x = -6 - Math.sin(t * 0.1) * 1.8;
-        auroraVioletMat.opacity = 0.08 + Math.sin(t * 0.32) * 0.03;
+        auroraTealMat.opacity = 0.08 + warmthFactor * 0.08;
+        auroraVioletMat.opacity = 0.08 + warmthFactor * 0.09 + Math.sin(t * 0.32) * 0.03;
         starMat.opacity = 0.74 + Math.sin(t * 0.7) * 0.1;
       } else {
         const hp = royalPathPoint(0.6);

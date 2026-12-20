@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -895,6 +895,46 @@ function VaultView({
   const [loading, setLoading] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [holdProgress, setHoldProgress] = useState(0);
+  const holdTimerRef = useRef<number | null>(null);
+  const holdStartRef = useRef<number>(0);
+
+  const stopHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.cancelAnimationFrame(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHoldProgress(0);
+  };
+
+  useEffect(() => stopHold, []);
+
+  const triggerReveal = (target: Assignment) => {
+    stopHold();
+    setRevealed(true);
+    onCelebrate(
+      'The Wax Seal Breaks',
+      `You Have ${target.receiverName}!`,
+      'Keep this joyful secret safe beneath the winter snow. Explore their wishes below.',
+    );
+    onNotify('info', 'Your seal is broken. Keep this secret safe.');
+  };
+
+  const startHold = (target: Assignment) => {
+    if (holdTimerRef.current !== null) return;
+    holdStartRef.current = performance.now();
+    const duration = 1250;
+    const tick = (now: number) => {
+      const pct = Math.min(1, (now - holdStartRef.current) / duration);
+      setHoldProgress(pct);
+      if (pct >= 1) {
+        triggerReveal(target);
+        return;
+      }
+      holdTimerRef.current = window.requestAnimationFrame(tick);
+    };
+    holdTimerRef.current = window.requestAnimationFrame(tick);
+  };
 
   const load = async () => {
     if (!exchange) return;
@@ -964,29 +1004,47 @@ function VaultView({
   }
 
   if (!revealed) {
+    const circumference = 2 * Math.PI * 52;
+    const dashOffset = circumference * (1 - holdProgress);
     return (
       <div className="reveal-veil">
-        <div className="wax-seal-emblem" aria-hidden="true">
-          <Lock size={24} strokeWidth={1.4} />
-        </div>
+        <button
+          type="button"
+          className={holdProgress > 0 ? 'wax-seal-hold holding' : 'wax-seal-hold'}
+          aria-label="Press and hold to melt the wax seal and reveal your Secret Santa match"
+          onPointerDown={() => startHold(assignment)}
+          onPointerUp={stopHold}
+          onPointerLeave={stopHold}
+          onPointerCancel={stopHold}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerReveal(assignment);
+            }
+          }}
+        >
+          <svg className="wax-progress-ring" width="124" height="124" viewBox="0 0 124 124" aria-hidden="true">
+            <circle className="ring-track" cx="62" cy="62" r="52" />
+            <circle
+              className="ring-fill"
+              cx="62"
+              cy="62"
+              r="52"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+            />
+          </svg>
+          <span className="wax-seal-core">
+            <Lock size={24} strokeWidth={1.45} />
+          </span>
+        </button>
+
+        <p className="eyebrow seal-hint">
+          {holdProgress > 0 ? 'Melting the Seal…' : 'Press & Hold to Break Seal'}
+        </p>
         <p className="chamber-copy">
           Your private Secret Santa assignment is ready. Ensure no one is peeking over your shoulder.
         </p>
-        <button
-          type="button"
-          className="btn-gold"
-          onClick={() => {
-            setRevealed(true);
-            onCelebrate(
-              'The Wax Seal Breaks',
-              `You Have ${assignment.receiverName}!`,
-              'Keep this joyful secret safe beneath the winter snow. Explore their wishes below.',
-            );
-            onNotify('info', 'Your seal is broken. Keep this secret safe.');
-          }}
-        >
-          Break the Wax Seal
-        </button>
       </div>
     );
   }

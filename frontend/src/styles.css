@@ -14,7 +14,7 @@
   --danger: #f09595;
   --success: #8ed9b5;
   --info: #b9aaf5;
-  --font-display: 'Cinzel', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -104,6 +104,47 @@ textarea,
   z-index: 1;
   pointer-events: none;
   transition: background 0.6s ease;
+}
+
+/* Heirloom storybook paper-grain texture overlay (subtle, tactile, zero color change) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Delicate gilded brass-corner storybook frame */
+.storybook-frame {
+  position: fixed;
+  inset: 14px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid rgba(212, 175, 99, 0.14);
+}
+
+.storybook-frame::before,
+.storybook-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(212, 175, 99, 0.42);
+  border-style: solid;
+}
+
+.storybook-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.storybook-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1.5px 1.5px 0;
 }
 
 .scene-scrim.light {
@@ -324,44 +365,94 @@ textarea,
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9);
 }
 
-/* Bottom open compass navigation — NO boxes, NO pills, NO cards */
-.kingdom-nav {
+/* Floating Brass Pocket-Compass Navigation */
+.compass-dock {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 4.4rem;
+  bottom: 1.55rem;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 25;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.85rem;
-  padding: 0 1.5rem;
-  border-top: 1px solid rgba(212, 175, 99, 0.16);
-  background: linear-gradient(to top, rgba(8, 9, 26, 0.96) 0%, rgba(8, 9, 26, 0.86) 70%, rgba(8, 9, 26, 0.65) 100%);
-  backdrop-filter: blur(8px);
-  overflow-x: auto;
+  gap: 0.9rem;
 }
 
-.nav-link {
-  background: none;
-  border: none;
-  border-bottom: 1px solid transparent;
-  padding: 0.25rem 0.1rem 0.4rem;
+.compass-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, rgba(108, 70, 150, 0.36), rgba(8, 9, 26, 0.92));
+  border: 1px solid var(--gold-line-strong);
+  color: var(--gold-bright);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 18px var(--plum-glow);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.compass-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 99, 0.26);
+}
+
+.compass-label {
   font-family: var(--font-display);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--silver-muted);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.compass-fan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.35rem;
+  max-width: min(92vw, 720px);
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(to bottom, rgba(10, 11, 30, 0.9), rgba(8, 9, 26, 0.94));
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  backdrop-filter: blur(10px);
+  animation: fadeRise 0.25s ease both;
+}
+
+.compass-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  padding: 0.35rem 0.1rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silver-muted);
+  cursor: pointer;
+  animation: fadeRise 0.3s ease both;
+  transition: color 0.2s ease;
+}
+
+.lantern-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(214, 224, 245, 0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compass-item:hover,
+.compass-item.active {
   color: var(--gold-bright);
-  border-bottom-color: var(--gold);
+}
+
+.compass-item:hover .lantern-dot,
+.compass-item.active .lantern-dot {
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold);
 }
 
 /* Open chamber overlay — strictly bounded between top bar & bottom nav so nothing ever overlaps */
@@ -390,7 +481,7 @@ textarea,
 .chamber-stage {
   width: 100%;
   max-width: 720px;
-  animation: fadeRise 0.45s ease both;
+  animation: pageTurn 0.55s cubic-bezier(0.22, 0.68, 0.32, 1) both;
 }
 
 .auth-stage {
@@ -804,18 +895,81 @@ textarea,
   padding: 2.5rem 0;
 }
 
-.wax-seal-emblem {
-  width: 78px;
-  height: 78px;
+/* Press-and-hold melting wax seal */
+.wax-seal-hold {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.wax-progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(212, 175, 99, 0.2);
+  stroke-width: 2.5;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(242, 217, 153, 0.6));
+}
+
+.wax-seal-core {
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--gold-bright);
   border: 1px solid var(--gold-line-strong);
-  margin-bottom: 1.25rem;
-  box-shadow: 0 0 38px rgba(212, 175, 99, 0.25), inset 0 0 22px var(--plum-soft);
-  animation: gentlePulse 3s ease-in-out infinite;
+  background: radial-gradient(circle at 35% 30%, rgba(124, 78, 173, 0.48), rgba(45, 22, 68, 0.88));
+  box-shadow: 0 0 38px rgba(212, 175, 99, 0.22), inset 0 0 22px var(--plum-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wax-seal-hold.holding .wax-seal-core {
+  transform: scale(0.94);
+  box-shadow: 0 0 46px rgba(242, 217, 153, 0.48), inset 0 0 24px rgba(180, 125, 235, 0.55);
+  animation: sealTremor 0.14s linear infinite alternate;
+}
+
+.seal-hint {
+  margin-bottom: 0.35rem;
+}
+
+@keyframes sealTremor {
+  from { transform: scale(0.94) rotate(-1.5deg); }
+  to   { transform: scale(0.94) rotate(1.5deg); }
+}
+
+@keyframes pageTurn {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(-4deg) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateY(0deg) translateY(0);
+  }
 }
 
 .reveal-open {
