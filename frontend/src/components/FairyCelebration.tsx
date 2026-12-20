@@ -14,121 +14,255 @@ interface FairyCelebrationProps {
 }
 
 /**
- * Custom hand-crafted SVG smiling fairy with fluttering amethyst-gold wings.
- * Flies gracefully across the viewport during joyful milestone celebrations.
+ * Aesthetic Pinterest-inspired royal winter fairy with big expressive blinking eyes,
+ * fluttering iridescent petal wings, gently swinging legs with golden slippers,
+ * flowing lavender-plum hair, crescent-moon wand, and rosy joyful smile.
  */
 function CuteSmilingFairy() {
   return (
     <svg
       className="fairy-svg"
-      width="92"
-      height="92"
-      viewBox="0 0 120 120"
+      width="116"
+      height="128"
+      viewBox="0 0 140 156"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Left wing */}
+      <defs>
+        <linearGradient id="wingUpperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fff8f0" stopOpacity="0.92" />
+          <stop offset="48%" stopColor="#d9c2ff" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#f5d9a3" stopOpacity="0.58" />
+        </linearGradient>
+        <linearGradient id="wingLowerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f4dcff" stopOpacity="0.78" />
+          <stop offset="100%" stopColor="#c4a4ed" stopOpacity="0.46" />
+        </linearGradient>
+        <linearGradient id="dressPetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#b188dc" />
+          <stop offset="55%" stopColor="#6c4598" />
+          <stop offset="100%" stopColor="#3c215b" />
+        </linearGradient>
+        <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#e8dff9" />
+          <stop offset="52%" stopColor="#b59ad9" />
+          <stop offset="100%" stopColor="#6a4b8f" />
+        </linearGradient>
+        <radialGradient id="skinGrad" cx="50%" cy="42%" r="58%">
+          <stop offset="0%" stopColor="#fff1e6" />
+          <stop offset="100%" stopColor="#f7dac9" />
+        </radialGradient>
+        <radialGradient id="wandOrbGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="55%" stopColor="#fae3a8" />
+          <stop offset="100%" stopColor="#e6b868" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="eyeIrisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#3c2459" />
+          <stop offset="65%" stopColor="#6a4396" />
+          <stop offset="100%" stopColor="#b89ae8" />
+        </linearGradient>
+      </defs>
+
+      {/* Left delicate butterfly wings */}
       <g className="fairy-wing wing-left">
         <path
-          d="M52 54 C30 28, 6 32, 14 54 C20 68, 42 66, 52 58 Z"
-          fill="url(#wingGrad)"
-          fillOpacity="0.72"
-          stroke="#f2d999"
+          d="M62 68 C34 26, 2 34, 14 64 C22 82, 48 80, 62 72 Z"
+          fill="url(#wingUpperGrad)"
+          stroke="#f5dfb0"
           strokeWidth="1.2"
         />
         <path
-          d="M52 62 C34 62, 16 74, 24 88 C32 96, 48 80, 52 66 Z"
-          fill="url(#wingGrad)"
-          fillOpacity="0.55"
-          stroke="#cbb8f2"
+          d="M54 64 C36 44, 18 48, 22 62"
+          stroke="#ffffff"
+          strokeOpacity="0.48"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M62 76 C38 78, 16 96, 28 112 C40 122, 56 100, 62 82 Z"
+          fill="url(#wingLowerGrad)"
+          stroke="#e2cff9"
           strokeWidth="1"
         />
       </g>
 
-      {/* Right wing */}
+      {/* Right delicate butterfly wings */}
       <g className="fairy-wing wing-right">
         <path
-          d="M68 54 C90 28, 114 32, 106 54 C100 68, 78 66, 68 58 Z"
-          fill="url(#wingGrad)"
-          fillOpacity="0.72"
-          stroke="#f2d999"
+          d="M78 68 C106 26, 138 34, 126 64 C118 82, 92 80, 78 72 Z"
+          fill="url(#wingUpperGrad)"
+          stroke="#f5dfb0"
           strokeWidth="1.2"
         />
         <path
-          d="M68 62 C86 62, 104 74, 96 88 C88 96, 72 80, 68 66 Z"
-          fill="url(#wingGrad)"
-          fillOpacity="0.55"
-          stroke="#cbb8f2"
+          d="M86 64 C104 44, 122 48, 118 62"
+          stroke="#ffffff"
+          strokeOpacity="0.48"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M78 76 C102 78, 124 96, 112 112 C100 122, 84 100, 78 82 Z"
+          fill="url(#wingLowerGrad)"
+          stroke="#e2cff9"
           strokeWidth="1"
         />
       </g>
 
-      {/* Dress */}
+      {/* Moving cute legs with golden fairy slippers */}
+      <g className="fairy-leg leg-left">
+        <path
+          d="M62 104 Q56 122 50 134"
+          stroke="#f8dfcf"
+          strokeWidth="5.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M45 135 Q49 131 54 134 Q52 140 46 139 Z"
+          fill="#f2d999"
+          stroke="#b88f46"
+          strokeWidth="0.8"
+        />
+      </g>
+      <g className="fairy-leg leg-right">
+        <path
+          d="M78 104 Q82 121 88 132"
+          stroke="#f8dfcf"
+          strokeWidth="5.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M84 133 Q89 129 94 133 Q91 139 85 137 Z"
+          fill="#f2d999"
+          stroke="#b88f46"
+          strokeWidth="0.8"
+        />
+      </g>
+
+      {/* Flowing back hair curls */}
       <path
-        d="M52 66 Q60 62 68 66 L76 92 Q60 100 44 92 Z"
-        fill="url(#dressGrad)"
+        d="M42 48 C34 62, 34 80, 44 90 C50 80, 52 70, 52 60 Z"
+        fill="url(#hairGrad)"
+      />
+      <path
+        d="M98 48 C106 62, 106 80, 96 90 C90 80, 88 70, 88 60 Z"
+        fill="url(#hairGrad)"
+      />
+
+      {/* Layered petal dress with golden waist ribbon */}
+      <path
+        d="M60 76 Q70 72 80 76 L88 104 Q79 112 70 105 Q61 112 52 104 Z"
+        fill="url(#dressPetalGrad)"
         stroke="#f2d999"
-        strokeWidth="1"
+        strokeWidth="1.05"
+      />
+      <path
+        d="M60 76 Q70 84 80 76 L94 102 Q84 114 70 108 Q56 114 46 102 Z"
+        fill="#a37dd1"
+        fillOpacity="0.32"
+      />
+      <path d="M58 84 Q70 88 82 84" stroke="#f5dfb0" strokeWidth="2" strokeLinecap="round" />
+
+      {/* Graceful arms & delicate crescent-moon wand */}
+      <path
+        d="M58 79 Q47 82 41 74"
+        stroke="#f8dfcf"
+        strokeWidth="4.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M82 79 Q94 76 100 66"
+        stroke="#f8dfcf"
+        strokeWidth="4.1"
+        strokeLinecap="round"
+      />
+      <g className="fairy-wand">
+        <line
+          x1="99"
+          y1="67"
+          x2="117"
+          y2="40"
+          stroke="#f2d999"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+        <circle cx="118" cy="39" r="11" fill="url(#wandOrbGrad)" />
+        <path
+          d="M119 32 A6.5 6.5 0 1 0 123 43 A4.8 4.8 0 1 1 119 32 Z"
+          fill="#fff6db"
+          stroke="#d4af63"
+          strokeWidth="0.6"
+        />
+      </g>
+
+      {/* Hair top volume */}
+      <ellipse cx="70" cy="46" rx="25" ry="23" fill="url(#hairGrad)" />
+
+      {/* Sweet soft round face */}
+      <ellipse cx="70" cy="52" rx="21.5" ry="19.5" fill="url(#skinGrad)" />
+
+      {/* Soft swept bangs */}
+      <path
+        d="M47 47 C52 34, 62 32, 70 35 C78 32, 88 34, 93 47 C85 40, 77 41, 70 46 C63 41, 55 40, 47 47 Z"
+        fill="url(#hairGrad)"
       />
 
-      {/* Wand */}
-      <line x1="74" y1="68" x2="95" y2="48" stroke="#f2d999" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="96" cy="47" r="4.5" fill="#fff3c9" />
-      <circle cx="96" cy="47" r="8" fill="#f2d999" fillOpacity="0.28" />
-
-      {/* Arms */}
-      <path d="M51 67 Q42 72 39 67" stroke="#fde8d6" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M69 67 Q74 69 78 64" stroke="#fde8d6" strokeWidth="3.2" strokeLinecap="round" />
-
-      {/* Soft hair halo */}
-      <circle cx="60" cy="46" r="19" fill="#4f3570" />
-      <circle cx="60" cy="48" r="15.5" fill="#fde8d6" />
-
-      {/* Bangs */}
+      {/* Tiny pearl-tipped golden crescent tiara */}
       <path
-        d="M44 45 Q52 33 60 35 Q68 33 76 45 Q68 40 60 42 Q52 40 44 45 Z"
-        fill="#4f3570"
+        d="M58 31 L62 23 L70 28 L78 23 L82 31 Z"
+        fill="#f3daa0"
+        stroke="#b88f46"
+        strokeWidth="0.9"
       />
+      <circle cx="62" cy="22" r="1.8" fill="#fff6e0" />
+      <circle cx="70" cy="21" r="2.2" fill="#e6d3ff" />
+      <circle cx="78" cy="22" r="1.8" fill="#fff6e0" />
 
-      {/* Tiny golden crown */}
+      {/* Big expressive sparkling eyes with periodic cute blink */}
+      <g className="fairy-eyes">
+        {/* Left eye */}
+        <ellipse cx="60.5" cy="53" rx="5.6" ry="6.2" fill="#ffffff" />
+        <ellipse cx="61" cy="53.6" rx="4.2" ry="4.9" fill="url(#eyeIrisGrad)" />
+        <circle cx="61" cy="53.8" r="2.2" fill="#1d1230" />
+        <circle cx="59.3" cy="51.3" r="1.9" fill="#ffffff" />
+        <circle cx="62.9" cy="55.6" r="1" fill="#fff4d6" />
+        <path
+          d="M54.6 50.2 Q60.5 45.2 66.2 50.0"
+          stroke="#2f1c47"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* Right eye */}
+        <ellipse cx="79.5" cy="53" rx="5.6" ry="6.2" fill="#ffffff" />
+        <ellipse cx="79" cy="53.6" rx="4.2" ry="4.9" fill="url(#eyeIrisGrad)" />
+        <circle cx="79" cy="53.8" r="2.2" fill="#1d1230" />
+        <circle cx="77.3" cy="51.3" r="1.9" fill="#ffffff" />
+        <circle cx="80.9" cy="55.6" r="1" fill="#fff4d6" />
+        <path
+          d="M73.8 50.0 Q79.5 45.2 85.4 50.2"
+          stroke="#2f1c47"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+
+      {/* Soft dreamy blush cheeks */}
+      <ellipse cx="53.5" cy="59.5" rx="4.2" ry="2.2" fill="#f3a2ba" fillOpacity="0.58" />
+      <ellipse cx="86.5" cy="59.5" rx="4.2" ry="2.2" fill="#f3a2ba" fillOpacity="0.58" />
+
+      {/* Warm joyful smile */}
       <path
-        d="M52 31 L55 24 L60 29 L65 24 L68 31 Z"
-        fill="#f2d999"
-        stroke="#b58c42"
-        strokeWidth="0.8"
-      />
-
-      {/* Bright happy eyes */}
-      <circle cx="54.5" cy="47.5" r="2.2" fill="#231936" />
-      <circle cx="65.5" cy="47.5" r="2.2" fill="#231936" />
-      <circle cx="55.3" cy="46.7" r="0.8" fill="#ffffff" />
-      <circle cx="66.3" cy="46.7" r="0.8" fill="#ffffff" />
-
-      {/* Rosy cheeks */}
-      <ellipse cx="50.5" cy="52" rx="2.8" ry="1.6" fill="#f29cb0" fillOpacity="0.65" />
-      <ellipse cx="69.5" cy="52" rx="2.8" ry="1.6" fill="#f29cb0" fillOpacity="0.65" />
-
-      {/* Big bright joyful smile */}
-      <path
-        d="M54 53 Q60 60 66 53"
-        stroke="#7a3e54"
+        d="M64.5 60.5 Q70 67.2 75.5 60.5"
+        stroke="#8d4963"
         strokeWidth="2.1"
         strokeLinecap="round"
         fill="none"
       />
-
-      <defs>
-        <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#efe8ff" />
-          <stop offset="55%" stopColor="#b594e8" />
-          <stop offset="100%" stopColor="#f2d999" />
-        </linearGradient>
-        <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8558b5" />
-          <stop offset="100%" stopColor="#3c2159" />
-        </linearGradient>
-      </defs>
     </svg>
   );
 }

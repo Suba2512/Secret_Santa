@@ -1074,15 +1074,37 @@ body,
 }
 
 .fairy-wing {
-  transform-origin: 60px 60px;
+  transform-origin: 70px 72px;
 }
 
 .wing-left {
-  animation: wingFlapLeft 0.32s ease-in-out infinite alternate;
+  animation: wingFlapLeft 0.34s ease-in-out infinite alternate;
 }
 
 .wing-right {
-  animation: wingFlapRight 0.32s ease-in-out infinite alternate;
+  animation: wingFlapRight 0.34s ease-in-out infinite alternate;
+}
+
+.fairy-leg {
+  transform-origin: 70px 104px;
+}
+
+.leg-left {
+  animation: legSwingLeft 0.95s ease-in-out infinite alternate;
+}
+
+.leg-right {
+  animation: legSwingRight 0.95s ease-in-out infinite alternate;
+}
+
+.fairy-eyes {
+  transform-origin: 70px 53px;
+  animation: fairyBlink 4.2s ease-in-out infinite;
+}
+
+.fairy-wand {
+  transform-origin: 99px 67px;
+  animation: wandSway 1.9s ease-in-out infinite alternate;
 }
 
 .fairy-dust {
@@ -1096,6 +1118,26 @@ body,
 .fairy-dust.d1 { width: 5px; height: 5px; left: 8px; top: 52px; animation-delay: 0s; }
 .fairy-dust.d2 { width: 4px; height: 4px; left: 22px; top: 74px; animation-delay: 0.45s; }
 .fairy-dust.d3 { width: 6px; height: 6px; left: -2px; top: 64px; animation-delay: 0.9s; }
+
+@keyframes legSwingLeft {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(11deg); }
+}
+
+@keyframes legSwingRight {
+  from { transform: rotate(11deg); }
+  to   { transform: rotate(-10deg); }
+}
+
+@keyframes fairyBlink {
+  0%, 44%, 49%, 100% { transform: scaleY(1); }
+  46.5%              { transform: scaleY(0.12); }
+}
+
+@keyframes wandSway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(5deg); }
+}
 
 @keyframes fairyFly {
   0%   { transform: translate(-10vw, 18vh) rotate(-6deg) scale(0.85); opacity: 0; }
