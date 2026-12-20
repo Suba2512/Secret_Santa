@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react';
 import {
   Check,
   Copy,
+  Crown,
   Feather,
   Gift,
   KeyRound,
   Loader2,
+  Lock,
   Music2,
   Plus,
   RefreshCw,
   Send,
-  Sparkles,
   Trash2,
   UserPlus,
 } from 'lucide-react';
@@ -490,7 +491,7 @@ function CitadelView({
           </label>
           <div className="form-actions">
             <button type="submit" className="btn-gold" disabled={creating}>
-              {creating ? <Loader2 size={15} className="spin" /> : <Sparkles size={15} />}
+              {creating ? <Loader2 size={15} className="spin" /> : <Crown size={15} strokeWidth={1.6} />}
               {creating ? 'Founding Exchange…' : 'Found Exchange'}
             </button>
           </div>
@@ -693,7 +694,7 @@ function CitadelView({
 
               <div className="form-actions">
                 <button type="button" className="btn-gold" disabled={drawing} onClick={() => void handleDraw()}>
-                  {drawing ? <Loader2 size={15} className="spin" /> : <Sparkles size={15} />}
+                  {drawing ? <Loader2 size={15} className="spin" /> : <Lock size={15} strokeWidth={1.6} />}
                   {drawing ? 'Weaving & Sealing Envelopes…' : 'Seal Secret Santa Draw'}
                 </button>
               </div>
@@ -947,7 +948,7 @@ function VaultView({
     return (
       <div className="reveal-veil">
         <div className="wax-seal-emblem" aria-hidden="true">
-          <Sparkles size={26} strokeWidth={1.3} />
+          <Lock size={24} strokeWidth={1.4} />
         </div>
         <p className="chamber-copy">
           Your private Secret Santa assignment is ready. Ensure no one is peeking over your shoulder.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Loader2, Sparkles } from 'lucide-react';
+import { Crown, Eye, EyeOff, Loader2 } from 'lucide-react';
 import type { AuthUser } from '../types';
 import {
   confirmPasswordReset,
@@ -191,7 +191,7 @@ export function AuthGate({ onAuthenticated, onNotify }: AuthGateProps) {
           </p>
           <div className="hero-actions">
             <button type="button" className="btn-gold" onClick={() => switchMode('signin')}>
-              <Sparkles size={15} strokeWidth={1.6} />
+              <Crown size={15} strokeWidth={1.6} />
               Enter the Kingdom
             </button>
             <button type="button" className="btn-ghost" onClick={() => switchMode('signup')}>

@@ -303,14 +303,16 @@ body,
   bottom: 0;
   left: 0;
   right: 0;
+  height: 4.4rem;
   z-index: 25;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1.85rem;
-  padding: 1.35rem 1.5rem 1.75rem;
-  border-top: 1px solid rgba(212, 175, 99, 0.14);
-  background: linear-gradient(to top, rgba(7, 11, 23, 0.88) 0%, transparent 100%);
+  padding: 0 1.5rem;
+  border-top: 1px solid rgba(212, 175, 99, 0.16);
+  background: linear-gradient(to top, rgba(8, 9, 26, 0.96) 0%, rgba(8, 9, 26, 0.86) 70%, rgba(8, 9, 26, 0.65) 100%);
+  backdrop-filter: blur(8px);
   overflow-x: auto;
 }
 
@@ -335,21 +337,26 @@ body,
   border-bottom-color: var(--gold);
 }
 
-/* Open chamber overlay — NO boxed cards! Direct atmospheric canvas with hairline gold rules */
+/* Open chamber overlay — strictly bounded between top bar & bottom nav so nothing ever overlaps */
 .chamber-overlay {
   position: fixed;
-  inset: 0;
+  top: 4.3rem;
+  bottom: 4.5rem;
+  left: 0;
+  right: 0;
   z-index: 15;
   display: flex;
   justify-content: center;
   overflow-y: auto;
-  padding: 5.5rem 1.75rem 6rem;
+  padding: 1.15rem 1.75rem 2.75rem;
   pointer-events: auto;
 }
 
 .auth-overlay {
+  top: 4.3rem;
+  bottom: 0;
   align-items: center;
-  padding-bottom: 3rem;
+  padding-bottom: 2.5rem;
 }
 
 .auth-stage,
@@ -400,29 +407,29 @@ body,
 
 .ornament-rule {
   height: 1px;
-  margin: 1.25rem 0 1.35rem;
+  margin: 0.9rem 0 1rem;
   background: linear-gradient(90deg, var(--gold-line-strong), var(--plum-soft) 50%, transparent);
 }
 
 .ornament-rule.subtle {
-  margin: 1.75rem 0 1.3rem;
+  margin: 1.4rem 0 1.1rem;
   background: linear-gradient(90deg, var(--gold-line), var(--plum-glow) 60%, transparent);
 }
 
 .chamber-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
   font-weight: 400;
   letter-spacing: 0.06em;
   color: var(--silver);
 }
 
 .chamber-copy {
-  margin: 0.65rem 0 1.5rem;
+  margin: 0.5rem 0 1.1rem;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
-  line-height: 1.55;
+  font-size: 1.12rem;
+  line-height: 1.48;
   color: var(--silver-muted);
 }
 
@@ -431,7 +438,7 @@ body,
   display: flex;
   gap: 1.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.35rem;
 }
 
 .tab {
@@ -459,7 +466,7 @@ body,
 .fantasy-form {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 1.05rem;
 }
 
 .field {
