@@ -37,6 +37,33 @@ body,
   color: var(--silver);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  caret-color: transparent;
+}
+
+/* Never show text-editing caret or selection beam on headings, labels, or buttons */
+h1,
+h2,
+h3,
+h4,
+p,
+.eyebrow,
+.wordmark,
+.nav-link,
+.tab,
+.meta-label,
+.meta-value,
+.ledger-tag,
+button {
+  user-select: none;
+  caret-color: transparent;
+}
+
+/* Restore crisp gold caret strictly inside real editable fields */
+input,
+textarea,
+[contenteditable='true'] {
+  user-select: text;
+  caret-color: var(--gold-bright);
 }
 
 .app-shell {
