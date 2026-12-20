@@ -10,6 +10,7 @@ import { AuthGate } from './components/AuthGate';
 import { KingdomChambers } from './components/KingdomChambers';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastLayer, type ToastItem, type ToastTone } from './components/ToastLayer';
+import { FairyCelebration, type CelebrationPayload } from './components/FairyCelebration';
 
 const DESTINATIONS: Array<{ id: DestinationId; label: string }> = [
   { id: 'citadel', label: 'The Citadel' },
@@ -32,6 +33,15 @@ export function App() {
   const [reconnectedFlash, setReconnectedFlash] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [celebration, setCelebration] = useState<CelebrationPayload | null>(null);
+
+  const celebrate = useCallback((eyebrow: string, title: string, message: string) => {
+    setCelebration({ id: crypto.randomUUID(), eyebrow, title, message });
+  }, []);
+
+  const closeCelebration = useCallback(() => {
+    setCelebration(null);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -245,6 +255,7 @@ export function App() {
               onClose={() => setDestination('overview')}
               onNavigate={(dest) => setDestination(dest)}
               onNotify={notify}
+              onCelebrate={celebrate}
             />
           )}
         </main>
@@ -266,6 +277,7 @@ export function App() {
         )}
 
         <ToastLayer toasts={toasts} onDismiss={dismissToast} />
+        <FairyCelebration celebration={celebration} onClose={closeCelebration} />
       </div>
     </ErrorBoundary>
   );

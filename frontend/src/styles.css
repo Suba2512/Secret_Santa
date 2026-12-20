@@ -416,6 +416,12 @@ body,
   background: linear-gradient(90deg, var(--gold-line), var(--plum-glow) 60%, transparent);
 }
 
+.ornament-rule.centered {
+  margin: 0.9rem auto 1rem;
+  max-width: 240px;
+  background: linear-gradient(90deg, transparent, var(--gold-line-strong), var(--plum-soft), transparent);
+}
+
 .chamber-title {
   margin: 0;
   font-family: var(--font-display);
@@ -798,7 +804,7 @@ body,
   color: var(--gold-bright);
 }
 
-/* Gift Chronicle Timeline */
+/* Gift Chronicle Timeline with vertical gold/plum connectivity lines */
 .timeline-track {
   list-style: none;
   margin: 1.5rem 0 0;
@@ -806,18 +812,42 @@ body,
 }
 
 .timeline-step {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+}
+
+/* Vertical step connector line linking each node to the next */
+.timeline-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: calc(50% + 16px);
+  bottom: calc(-50% + 16px);
+  width: 1.5px;
+  background: rgba(214, 224, 245, 0.22);
+  transform: translateX(-50%);
+}
+
+.timeline-step.done:not(:last-child)::before {
+  background: linear-gradient(to bottom, var(--gold-bright), var(--gold));
+  box-shadow: 0 0 10px rgba(212, 175, 99, 0.35);
+}
+
+.timeline-step.current:not(:last-child)::before {
+  background: linear-gradient(to bottom, var(--plum), rgba(214, 224, 245, 0.22));
 }
 
 .step-dot {
+  position: relative;
+  z-index: 1;
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(214, 224, 245, 0.28);
+  background: var(--bg-obsidian);
+  border: 1.5px solid rgba(214, 224, 245, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -829,13 +859,14 @@ body,
 .timeline-step.current .step-dot {
   border-color: var(--gold-bright);
   color: var(--gold-bright);
-  box-shadow: 0 0 18px rgba(212, 175, 99, 0.35);
+  box-shadow: 0 0 20px rgba(212, 175, 99, 0.4), inset 0 0 10px var(--plum-soft);
 }
 
 .timeline-step.done .step-dot {
-  background: rgba(212, 175, 99, 0.18);
-  border-color: var(--gold);
+  background: rgba(212, 175, 99, 0.22);
+  border-color: var(--gold-bright);
   color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(212, 175, 99, 0.28);
 }
 
 .step-text {
@@ -968,6 +999,131 @@ body,
 
 .toast-info {
   border-left-color: var(--info);
+}
+
+/* Cute Flying Fairy Celebration Overlay (cardless atmospheric style) */
+.celebration-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(108, 70, 150, 0.34) 0%, rgba(8, 9, 26, 0.86) 65%);
+  backdrop-filter: blur(8px);
+  animation: fadeRise 0.35s ease both;
+  overflow: hidden;
+}
+
+.celebration-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+}
+
+.celebration-close {
+  position: absolute;
+  top: -0.4rem;
+  right: 0;
+}
+
+.celebration-fairy-crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+  animation: fairyHover 2.6s ease-in-out infinite;
+}
+
+.celebration-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 28px rgba(212, 175, 99, 0.32);
+}
+
+.celebration-copy {
+  margin: 0 0 1.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--silver-muted);
+}
+
+.fairy-flight {
+  position: fixed;
+  top: 18%;
+  left: -120px;
+  z-index: 1;
+  pointer-events: none;
+  animation: fairyFly 5.2s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+
+.fairy-aura {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 217, 153, 0.35) 0%, rgba(155, 106, 214, 0.16) 55%, transparent 75%);
+  filter: blur(8px);
+}
+
+.fairy-wing {
+  transform-origin: 60px 60px;
+}
+
+.wing-left {
+  animation: wingFlapLeft 0.32s ease-in-out infinite alternate;
+}
+
+.wing-right {
+  animation: wingFlapRight 0.32s ease-in-out infinite alternate;
+}
+
+.fairy-dust {
+  position: absolute;
+  border-radius: 50%;
+  background: #f6e6b4;
+  box-shadow: 0 0 8px #f2d999;
+  animation: dustFloat 1.4s ease-out infinite;
+}
+
+.fairy-dust.d1 { width: 5px; height: 5px; left: 8px; top: 52px; animation-delay: 0s; }
+.fairy-dust.d2 { width: 4px; height: 4px; left: 22px; top: 74px; animation-delay: 0.45s; }
+.fairy-dust.d3 { width: 6px; height: 6px; left: -2px; top: 64px; animation-delay: 0.9s; }
+
+@keyframes fairyFly {
+  0%   { transform: translate(-10vw, 18vh) rotate(-6deg) scale(0.85); opacity: 0; }
+  12%  { opacity: 1; }
+  30%  { transform: translate(32vw, -4vh) rotate(6deg) scale(0.95); }
+  55%  { transform: translate(62vw, 12vh) rotate(-5deg) scale(0.92); }
+  80%  { transform: translate(88vw, -6vh) rotate(7deg) scale(0.88); opacity: 1; }
+  100% { transform: translate(118vw, 6vh) rotate(0deg) scale(0.82); opacity: 0; }
+}
+
+@keyframes fairyHover {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+@keyframes wingFlapLeft {
+  from { transform: rotate(-6deg) scaleX(1); }
+  to   { transform: rotate(10deg) scaleX(0.86); }
+}
+
+@keyframes wingFlapRight {
+  from { transform: rotate(6deg) scaleX(1); }
+  to   { transform: rotate(-10deg) scaleX(0.86); }
+}
+
+@keyframes dustFloat {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.95; }
+  100% { transform: translate(-22px, 18px) scale(0.2); opacity: 0; }
 }
 
 /* Fatal Error Boundary fallback */

@@ -63,6 +63,7 @@ interface ChamberProps {
   onClose: () => void;
   onNavigate: (dest: DestinationId) => void;
   onNotify: (tone: 'success' | 'info' | 'warning' | 'error', message: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }
 
 const CHAMBER_META: Record<
@@ -118,6 +119,7 @@ export function KingdomChambers({
   onClose,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: ChamberProps) {
   const meta = CHAMBER_META[destination];
 
@@ -162,6 +164,7 @@ export function KingdomChambers({
               onExchangesChanged={onExchangesChanged}
               onNavigate={onNavigate}
               onNotify={onNotify}
+              onCelebrate={onCelebrate}
             />
           )}
           {destination === 'wishlist' && (
@@ -178,6 +181,7 @@ export function KingdomChambers({
               exchange={activeExchange}
               onNavigate={onNavigate}
               onNotify={onNotify}
+              onCelebrate={onCelebrate}
             />
           )}
           {destination === 'tower' && (
@@ -186,6 +190,7 @@ export function KingdomChambers({
               exchange={activeExchange}
               onNavigate={onNavigate}
               onNotify={onNotify}
+              onCelebrate={onCelebrate}
             />
           )}
           {destination === 'conservatory' && (
@@ -194,6 +199,7 @@ export function KingdomChambers({
               exchange={activeExchange}
               onNavigate={onNavigate}
               onNotify={onNotify}
+              onCelebrate={onCelebrate}
             />
           )}
           {destination === 'workshop' && (
@@ -202,6 +208,7 @@ export function KingdomChambers({
               exchange={activeExchange}
               onNavigate={onNavigate}
               onNotify={onNotify}
+              onCelebrate={onCelebrate}
             />
           )}
         </div>
@@ -231,6 +238,7 @@ function CitadelView({
   onExchangesChanged,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: {
   user: AuthUser;
   activeExchange: Exchange | null;
@@ -238,6 +246,7 @@ function CitadelView({
   onExchangesChanged: (selectId?: string) => Promise<void>;
   onNavigate: (d: DestinationId) => void;
   onNotify: (t: 'success' | 'info' | 'warning' | 'error', m: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }) {
   const [tab, setTab] = useState<'manage' | 'create' | 'join'>(
     exchangesCount === 0 ? 'create' : 'manage',
@@ -319,7 +328,11 @@ function CitadelView({
       setDescription('');
       await onExchangesChanged(ex.id);
       setTab('manage');
-      onNotify('success', `"${ex.name}" has been founded in the Citadel.`);
+      onCelebrate(
+        'The Citadel Rings',
+        `"${ex.name}" Is Born`,
+        'Your winter exchange is ready. Share your invitation code so guests can gather.',
+      );
     } catch (raw) {
       const err = toSafeError(raw);
       onNotify('error', err.message);
@@ -388,7 +401,11 @@ function CitadelView({
     try {
       await drawMatches(activeExchange.id);
       await onExchangesChanged(activeExchange.id);
-      onNotify('success', 'Every envelope is sealed. Visit the Sealed Vault to meet your match.');
+      onCelebrate(
+        'Envelopes Sealed',
+        'The Secret Santa Circle Is Woven',
+        'Every match respects your rules. Open the Sealed Vault to discover your private recipient.',
+      );
     } catch (raw) {
       setDrawError(toSafeError(raw).message);
     } finally {
@@ -866,11 +883,13 @@ function VaultView({
   exchange,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: {
   user: AuthUser;
   exchange: Exchange | null;
   onNavigate: (d: DestinationId) => void;
   onNotify: (t: 'success' | 'info' | 'warning' | 'error', m: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }) {
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [loading, setLoading] = useState(false);
@@ -958,6 +977,11 @@ function VaultView({
           className="btn-gold"
           onClick={() => {
             setRevealed(true);
+            onCelebrate(
+              'The Wax Seal Breaks',
+              `You Have ${assignment.receiverName}!`,
+              'Keep this joyful secret safe beneath the winter snow. Explore their wishes below.',
+            );
             onNotify('info', 'Your seal is broken. Keep this secret safe.');
           }}
         >
@@ -1011,11 +1035,13 @@ function TowerView({
   exchange,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: {
   user: AuthUser;
   exchange: Exchange | null;
   onNavigate: (d: DestinationId) => void;
   onNotify: (t: 'success' | 'info' | 'warning' | 'error', m: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }) {
   const [messages, setMessages] = useState<AnonymousMessage[]>([]);
   const [body, setBody] = useState('');
@@ -1042,7 +1068,11 @@ function TowerView({
       const msg = await sendMessage(user, exchange.id, body);
       setMessages((prev) => [...prev, msg]);
       setBody('');
-      onNotify('success', 'Your anonymous whisper has taken flight.');
+      onCelebrate(
+        "Messenger's Tower",
+        'Whisper Sent on the Wind',
+        'Your anonymous note is on its way to your giftee without revealing your name.',
+      );
     } catch (raw) {
       onNotify('error', toSafeError(raw).message);
     } finally {
@@ -1110,11 +1140,13 @@ function ConservatoryView({
   exchange,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: {
   user: AuthUser;
   exchange: Exchange | null;
   onNavigate: (d: DestinationId) => void;
   onNotify: (t: 'success' | 'info' | 'warning' | 'error', m: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }) {
   const [dedications, setDedications] = useState<SongDedication[]>([]);
   const [title, setTitle] = useState('');
@@ -1163,7 +1195,11 @@ function ConservatoryView({
       setArtist('');
       setSongUrl('');
       setNote('');
-      onNotify('success', 'Your Secret Serenade is sealed under the glass dome.');
+      onCelebrate(
+        'Starlight Conservatory',
+        'Song Dedication Sealed',
+        `"${created.title}" is now resting softly under the conservatory dome for your giftee.`,
+      );
     } catch (raw) {
       onNotify('error', toSafeError(raw).message);
     } finally {
@@ -1274,11 +1310,13 @@ function WorkshopView({
   exchange,
   onNavigate,
   onNotify,
+  onCelebrate,
 }: {
   user: AuthUser;
   exchange: Exchange | null;
   onNavigate: (d: DestinationId) => void;
   onNotify: (t: 'success' | 'info' | 'warning' | 'error', m: string) => void;
+  onCelebrate: (eyebrow: string, title: string, message: string) => void;
 }) {
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [loading, setLoading] = useState(false);
@@ -1323,7 +1361,19 @@ function WorkshopView({
     try {
       const updated = await updateGiftStatus(assignment.giftId, status);
       setAssignment((prev) => (prev ? { ...prev, giftStatus: updated } : prev));
-      onNotify('success', `Gift stage updated to ${status}.`);
+      if (updated === 'delivered') {
+        onCelebrate(
+          "Sleighwright's Workshop",
+          'Gift Delivered!',
+          `Your winter gift for ${assignment.receiverName} has completed its journey.`,
+        );
+      } else {
+        onCelebrate(
+          "Sleighwright's Workshop",
+          `Stage Complete: ${updated.charAt(0).toUpperCase() + updated.slice(1)}`,
+          `Your gift chronicle for ${assignment.receiverName} moves gracefully forward.`,
+        );
+      }
     } catch (raw) {
       onNotify('error', toSafeError(raw).message);
     } finally {
